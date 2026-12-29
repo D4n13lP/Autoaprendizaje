@@ -1,0 +1,129 @@
+\documentclass[12pt,letterpaper]{article}
+
+% --- PAQUETES DE LENGUAJE Y TIPOGRAFÍA ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% --- MÁRGENES Y DISEÑO DE PÁGINA ---
+\usepackage[margin=2cm,headheight=18pt,headsep=0.5cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+% --- PALETA DE COLORES ---
+\definecolor{primary}{RGB}{31, 78, 121}
+\definecolor{secondary}{RGB}{120, 40, 100}
+\definecolor{lightbg}{RGB}{248, 249, 250}
+
+% --- ENCABEZADO Y PIE DE PÁGINA ---
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\scshape\color{primary} Tarea 13: Daniel Pineda Ortega}
+\rhead{\small\bfseries\color{primary} Seminario Sobre México Actual}
+\rfoot{\small\color{gray} Página \thepage}
+\renewcommand{\headrulewidth}{0.8pt}
+\renewcommand{\headrule}{\color{primary}\hrule width\headwidth height\headrulewidth \vspace{1mm}}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% --- FORMATO DE SECCIONES ---
+\titleformat{\section}
+  {\color{primary}\normalfont\Large\bfseries}
+  {\thesection}{1em}{}[\color{primary}\titlerule]
+
+\titleformat{\subsection}
+  {\color{secondary}\normalfont\large\bfseries}
+  {\thesubsection}{1em}{}
+
+\setlist[itemize]{leftmargin=1.5em, label=\color{primary}$\bullet$, itemsep=0.3em}
+\hypersetup{colorlinks=true, urlcolor=primary, linkcolor=primary}
+
+% --- SIN SANGRÍA AL INICIO DE PÁRRAFO ---
+\setlength{\parindent}{0pt}
+
+% --- APROVECHAMIENTO DEL ESPACIO ---
+\titlespacing*{\section}{0pt}{1.2em}{0.6em}
+\urlstyle{same}
+\usepackage{needspace}
+\let\oldsection\section
+\renewcommand{\section}{\Needspace{6\baselineskip}\oldsection}
+\tcbuselibrary{breakable}
+\tcbset{breakable, before skip=0.5em, after skip=0.5em, top=1mm, bottom=1mm, boxsep=1.5mm}
+
+% --- CAJA DE DIMENSIÓN: EL TÍTULO DE LA SECCIÓN VA EN LA CAJA ---
+\newtcolorbox[auto counter]{dimension}[2]{colback=lightbg,colframe=#1,arc=2mm,
+  before={\par\vspace{0.6em}\Needspace{4\baselineskip}\noindent{\color{primary}\titlerule}\par\nopagebreak\vspace{0.3em}\nopagebreak},
+  title={\large\bfseries\thetcbcounter\quad #2}}
+
+% --- ETIQUETAS DE CONCEPTO DENTRO DE LAS CAJAS ---
+\newcommand{\concepto}[2]{\textbf{\color{#1}#2:}}
+
+\begin{document}
+
+\vspace*{-1.2em}
+{\centering
+    {\color{primary}\LARGE\bfseries La Distribución de la Riqueza en México}\\[0.2em]
+    {\color{gray}\large Limitantes estructurales y soluciones propuestas por organismos e instituciones}\\[0.4em]
+    \rule{0.6\textwidth}{0.5pt}\par}
+
+\vspace{0.8em}
+
+De acuerdo con análisis realizados por organismos internacionales y centros de
+investigación económica como la Comisión Económica para América Latina y el Caribe
+(CEPAL), la Organización para la Cooperación y el Desarrollo Económicos (OCDE), el Banco
+Mundial y El Colegio de México, la desigualdad en la distribución de la riqueza en México
+responde a factores estructurales, fiscales y laborales profundamente arraigados.
+
+\medskip
+A continuación, se detallan las principales limitantes identificadas por estas
+instituciones y las soluciones propuestas para revertirlas.
+
+% =========================================================
+\begin{dimension}{primary}{Limitantes para la Distribución de la Riqueza en México}
+\begin{itemize}
+    \item \concepto{primary}{Baja recaudación y estructura fiscal regresiva} Según la OCDE y el Centro de Investigación Económica y Presupuestaria (CIEP), México presenta una de las recaudaciones tributarias más bajas de América Latina y de los países miembros de la OCDE en relación con su Producto Interno Bruto (PIB). El sistema depende en gran medida de impuestos al consumo (como el IVA), que afectan proporcionalmente más a los hogares de menores ingresos, mientras que la recaudación por impuestos a la propiedad, herencias y altos patrimonios es marginal.
+    \item \concepto{primary}{Alta informalidad laboral} El Instituto Nacional de Estadística y Geografía (INEGI) reporta de manera constante que más de la mitad de la población ocupada en México trabaja en el sector informal. De acuerdo con el Banco Mundial, la informalidad limita el acceso a la seguridad social, prestaciones de ley, ahorro para el retiro y créditos formales, perpetuando ciclos de vulnerabilidad económica intergeneracional.
+    \item \concepto{primary}{Desigualdad en el acceso y calidad de la educación y salud} Investigaciones de El Colegio de México (COLMEX) y el Consejo Nacional de Evaluación de la Política de Desarrollo Social (CONEVAL) señalan que la segmentación en los servicios públicos reproduce la desigualdad. Las poblaciones en zonas rurales e indígenas y en los deciles más bajos tienen menor acceso a educación superior de calidad y a servicios de salud especializados, lo que restringe su movilidad social.
+    \item \concepto{primary}{Brechas regionales y falta de infraestructura} El Banco de México (Banxico) y la CEPAL destacan una marcada disparidad entre el norte-centro del país y el sur-sureste. La falta de inversión en infraestructura básica, conectividad y cadenas de valor en el sur limita la atracción de capital y la generación de empleos bien remunerados en esas entidades.
+    \item \concepto{primary}{Concentración de mercados y baja competencia} Estudios de la Comisión Federal de Competencia Económica (COFECE) y Oxfam México indican que la existencia de monopolios u oligopolios en sectores estratégicos (telecomunicaciones, finanzas, alimentos y energía) genera sobreprecios para los consumidores y concentra las ganancias en un grupo reducido de agentes económicos.
+\end{itemize}
+\end{dimension}
+
+% =========================================================
+\begin{dimension}{secondary}{Soluciones Propuestas por Especialistas e Instituciones}
+\begin{itemize}[label=\color{secondary}$\bullet$]
+    \item \concepto{secondary}{Reforma fiscal progresiva} La CEPAL y Oxfam México proponen fortalecer el Impuesto Sobre la Renta (ISR) para los deciles de mayores ingresos, revisar las exenciones fiscales y establecer gravámenes efectivos sobre grandes patrimonios, herencias y ganancias de capital, con el fin de aumentar el espacio fiscal del Estado sin afectar a las clases medias y bajas.
+    \item \concepto{secondary}{Transición hacia la formalidad laboral y fortalecimiento salarial} La Organización Internacional del Trabajo (OIT) y la OCDE recomiendan simplificar los trámites y costos de registro para las micro, pequeñas y medianas empresas (MiPymes), vincular la seguridad social a la ciudadanía más que al estatus laboral, y mantener una política de recuperación gradual del salario mínimo acompañada de incentivos a la productividad.
+    \item \concepto{secondary}{Inversión en capital humano y sistema universal de cuidados} El CONEVAL y ONU Mujeres sugieren incrementar el gasto público destinado a la educación pública (especialmente en primera infancia y nivel superior en zonas marginadas) y crear un \textbf{Sistema Nacional de Cuidados}. Esto último permitiría liberar tiempo de trabajo no remunerado ---que recae mayoritariamente en las mujeres--- para facilitar su inserción en el mercado laboral formal.
+    \item \concepto{secondary}{Política de desarrollo regional e infraestructura} El Banco Mundial plantea focalizar la inversión pública y las asociaciones público-privadas en el sur-sureste de México, priorizando infraestructura logística, acceso a internet, energías limpias y tecnificación del campo para integrar estas regiones a las cadenas globales de suministro.
+    \item \concepto{secondary}{Regulación económica y fomento a la competencia} La COFECE recomienda fortalecer los marcos regulatorios para evitar prácticas monopólicas, facilitar la entrada de nuevos competidores en mercados concentrados y democratizar el acceso al financiamiento para emprendedores y pequeñas empresas.
+\end{itemize}
+\end{dimension}
+
+% =========================================================
+\setcounter{section}{2}
+\section{Referencias}
+
+\begin{itemize}
+    \item Banco Mundial. (2022). \textit{Hacia la recuperación y el crecimiento: Diagnóstico sistemático de país para México}. Grupo Banco Mundial.
+    \url{https://openknowledge.worldbank.org/}
+    \item Campos Vázquez, R. M., \& Monroy-Gómez-Franco, L. (2021). \textit{Desigualdad económica y movilidad social en México}. El Colegio de México.
+    \item Comisión Económica para América Latina y el Caribe. (2023). \textit{Panorama Social de América Latina y el Caribe 2023: La inclusión laboral como eje central para el desarrollo social inclusivo}. Naciones Unidas.
+    \url{https://www.cepal.org/es/publicaciones}
+    \item Comisión Federal de Competencia Económica. (2018). \textit{Política de competencia para el bienestar de los consumidores y el crecimiento económico}. COFECE.
+    \url{https://www.cofece.mx/}
+    \item Consejo Nacional de Evaluación de la Política de Desarrollo Social. (2023). \textit{Informe de Evaluación de la Política de Desarrollo Social 2022}. CONEVAL.
+    \url{https://www.coneval.org.mx/}
+    \item Organización para la Cooperación y el Desarrollo Económicos. (2024). \textit{Estudios Económicos de la OCDE: México 2024}. OECD Publishing.
+    \url{https://doi.org/10.1787/b8d97461-es}
+    \item Oxfam México. (2024). \textit{El monopolio de la desigualdad: Cómo la concentración del poder económico y político alimenta la crisis de desigualdad en México}. Oxfam México.
+    \url{https://oxfammexico.org/}
+\end{itemize}
+
+\end{document}
