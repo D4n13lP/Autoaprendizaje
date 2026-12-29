@@ -1,0 +1,425 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{fourier}
+\usepackage[scaled=0.92]{inconsolata}
+\usepackage[a4paper,margin=2.2cm,headheight=30pt,headsep=18pt,footskip=28pt]{geometry}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\definecolor{ink}{HTML}{18324B}
+\definecolor{blue}{HTML}{176B87}
+\definecolor{pale}{HTML}{EAF3F6}
+\definecolor{codebg}{HTML}{F3F6F8}
+\definecolor{muted}{HTML}{586875}
+\definecolor{warn}{HTML}{9B3D32}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  pdftitle={Manual de comandos de Git y GitHub},
+  pdfauthor={},
+  pdfsubject={Referencia práctica de Git, ramas, sincronización y SSH}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textbf{\color{ink}Comandos GitHub}}
+\fancyhead[R]{\small\color{muted}Referencia de Git, ramas, sincronización y SSH}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{blue}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\small\color{muted}Manual práctico}
+\fancyfoot[R]{\small\color{muted}\thepage}
+\renewcommand{\footrulewidth}{0.3pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{pale}\leaders\hrule height \footrulewidth\hfill}}
+
+\titleformat{\section}
+  {\Large\bfseries\color{ink}}{\thesection}{0.7em}{}
+\titleformat{\subsection}
+  {\large\bfseries\color{blue}}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{2.0ex plus .5ex minus .2ex}{1.0ex}
+\titlespacing*{\subsection}{0pt}{1.5ex plus .4ex minus .2ex}{.6ex}
+
+\lstdefinestyle{gitcmd}{
+  basicstyle=\small\ttfamily\color{ink},
+  backgroundcolor=\color{codebg},
+  frame=single,
+  framerule=0pt,
+  rulecolor=\color{codebg},
+  framesep=7pt,
+  xleftmargin=2pt,
+  xrightmargin=2pt,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  showstringspaces=false,
+  aboveskip=5pt,
+  belowskip=7pt
+}
+\lstset{style=gitcmd}
+
+\setlist[itemize]{leftmargin=1.5em,itemsep=2pt,topsep=3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\newcommand{\comando}[1]{\texttt{\color{ink}#1}}
+\newcommand{\nota}[1]{\par\smallskip\textit{\color{muted}#1}\par\smallskip}
+\newcommand{\precaucion}[1]{%
+  \par\smallskip
+  \noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \textbf{\color{warn}Precaución.} #1}}%
+  \par\smallskip
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{ink}Manual de comandos de Git y GitHub}\\[4pt]
+  {\large\color{muted}Referencia organizada para el trabajo diario y la configuración SSH}
+\end{center}
+\vspace{4pt}
+\tableofcontents
+\bigskip
+
+\section{Preparación}
+
+\subsection{Comprobar e instalar Git en Linux Mint}
+Abre la terminal y consulta si Git está instalado:
+\begin{lstlisting}
+git --version
+\end{lstlisting}
+La salida tendrá un formato parecido a \comando{git version 2.xx.x}. Si aparece
+\comando{command not found}, instala Git:
+\begin{lstlisting}
+sudo apt update
+sudo apt install git
+\end{lstlisting}
+
+\subsection{Configurar tu identidad}
+Configura el nombre y el correo que se asociarán a tus confirmaciones (commits).
+Usa tu propio nombre y el correo que quieras mostrar en GitHub:
+\begin{lstlisting}
+git config --global user.name "Tu nombre"
+git config --global user.email "tu_email@example.com"
+\end{lstlisting}
+La opción \comando{--global} aplica la configuración a tus repositorios del usuario actual.
+
+\subsection{Las tres áreas de Git}
+Git organiza el trabajo en tres áreas:
+\begin{center}
+\colorbox{pale}{\parbox{0.88\linewidth}{\centering
+  \textbf{Directorio de trabajo}
+  \(\longrightarrow\)
+  \textbf{Staging (preparación)}
+  \(\longrightarrow\)
+  \textbf{Repositorio (commits)}
+}}
+\end{center}
+Editas archivos en el directorio de trabajo, seleccionas cuáles guardar en
+staging y confirmas ese conjunto en el repositorio con un commit.
+
+\section{Flujo de trabajo diario}
+
+\subsection{Crear o descargar un repositorio}
+\begin{lstlisting}
+git init
+git clone <URL>
+\end{lstlisting}
+\comando{git init} inicia un repositorio en el directorio actual. Sitúate primero
+en la carpeta donde quieras crearlo. \comando{git clone} descarga un repositorio
+existente; revisa la carpeta actual porque se creará allí un directorio para el proyecto.
+
+\subsection{Revisar el estado y los cambios}
+\begin{lstlisting}
+git status
+git diff
+git log
+git log --oneline
+git log --all --oneline --graph -n 15
+\end{lstlisting}
+\comando{git status} muestra cambios y archivos preparados. \comando{git diff}
+muestra cambios que aún no están en staging. \comando{git log} presenta el
+historial; las opciones de la última línea muestran hasta 15 commits de todas
+las ramas en un gráfico compacto.
+
+\subsection{Preparar y confirmar cambios}
+\begin{lstlisting}
+git add <archivo>
+git add .
+git commit -m "Describe el cambio"
+\end{lstlisting}
+\comando{git add <archivo>} prepara un archivo concreto; \comando{git add .}
+prepara los cambios del directorio actual y sus subdirectorios. Después,
+\comando{git commit} guarda lo preparado como un nuevo commit.
+
+\subsection{Sincronizar con GitHub}
+\begin{lstlisting}
+git fetch
+git pull
+git push
+\end{lstlisting}
+\comando{git fetch} descarga referencias y cambios del remoto sin integrarlos
+en tu rama actual. \comando{git pull} descarga e integra cambios. \comando{git push}
+publica tus commits en el remoto.
+
+\section{Ramas y colaboración}
+
+\subsection{Consultar, crear y cambiar de rama}
+\begin{lstlisting}
+git branch
+git branch -a
+git fetch --all
+git branch <nombre>
+git switch <rama>
+git checkout <rama>
+\end{lstlisting}
+\comando{git branch} lista las ramas locales; \comando{git branch -a} incluye
+las referencias remotas que ya conoce el repositorio. \comando{git fetch --all}
+actualiza referencias de todos los remotos configurados. \comando{git branch <nombre>}
+crea una rama. \comando{git switch <rama>} cambia a ella; \comando{git checkout <rama>}
+es una alternativa que también se encuentra en documentación y flujos antiguos.
+
+\subsection{Fusionar y eliminar ramas}
+\begin{lstlisting}
+git merge <rama>
+git branch -d <rama>
+\end{lstlisting}
+Ejecuta \comando{git merge <rama>} desde la rama que recibirá los cambios.
+\comando{git branch -d <rama>} elimina una rama local si Git considera que ya
+se integró; cambia primero a otra rama.
+
+\subsection{Renombrar una rama}
+Si estás en la rama que quieres renombrar:
+\begin{lstlisting}
+git branch -m nuevo_nombre
+\end{lstlisting}
+Para renombrar otra rama local:
+\begin{lstlisting}
+git branch -m nombre_viejo nuevo_nombre
+\end{lstlisting}
+Ejemplos:
+\begin{lstlisting}
+git branch -m feature-login
+git branch -m dev desarrollo
+\end{lstlisting}
+
+\subsection{Publicar el cambio de nombre en GitHub}
+Si la rama antigua ya estaba publicada, renómbrala localmente, elimina el
+nombre antiguo del remoto y publica el nuevo:
+\begin{lstlisting}
+git branch -m viejo nuevo
+git push origin --delete viejo
+git push origin nuevo
+git push --set-upstream origin nuevo
+\end{lstlisting}
+El último comando configura la rama remota de seguimiento. Para cambiar
+\comando{master} a \comando{main}, el flujo equivalente es:
+\begin{lstlisting}
+git branch -m master main
+git push origin --delete master
+git push origin main
+git push --set-upstream origin main
+\end{lstlisting}
+\nota{Si renombraste la rama predeterminada del repositorio, revisa en GitHub
+\texttt{Settings → Branches → Default branch} y actualiza la selección si hace falta.
+Comprueba también si otras personas o automatizaciones dependen del nombre anterior.}
+
+\subsection{Consultar ramas remotas sin clonar}
+\begin{lstlisting}
+git ls-remote --heads <URL_DEL_REPOSITORIO>
+\end{lstlisting}
+Este comando consulta directamente las ramas anunciadas por el servidor. Por
+ejemplo:
+\begin{lstlisting}
+git ls-remote --heads https://github.com/usuario/proyecto.git
+\end{lstlisting}
+Los nombres aparecen después de \comando{refs/heads/}. Para clonar una sola rama:
+\begin{lstlisting}
+git clone -b <nombre_rama> --single-branch <URL>
+\end{lstlisting}
+Ejemplo:
+\begin{lstlisting}
+git clone -b dev --single-branch https://github.com/usuario/proyecto.git
+\end{lstlisting}
+
+\section{Repositorios remotos}
+\begin{lstlisting}
+git remote -v
+git remote add origin <URL_o_SSH>
+git remote remove origin
+\end{lstlisting}
+\comando{git remote -v} muestra los remotos configurados y sus direcciones.
+\comando{git remote add origin} añade un remoto llamado \comando{origin};
+úsalo para asociar el repositorio local con uno de GitHub. \comando{git remote remove}
+quita esa asociación local, pero no elimina el repositorio alojado en GitHub.
+
+\section{Deshacer, inspeccionar y limpiar}
+
+\subsection{Deshacer cambios no confirmados}
+\begin{lstlisting}
+git restore <archivo>
+git reset <archivo>
+\end{lstlisting}
+\comando{git restore <archivo>} descarta los cambios no confirmados de ese
+archivo y recupera su contenido desde el último commit. \comando{git reset <archivo>}
+lo quita de staging sin descartar los cambios del archivo.
+
+\subsection{Revisar versiones anteriores}
+\begin{lstlisting}
+git show <ID>
+git checkout <ID>
+\end{lstlisting}
+\comando{git show <ID>} muestra los detalles de un commit. \comando{git checkout <ID>}
+permite inspeccionar ese estado en modo separado (detached HEAD); para volver,
+cambia a una rama con \comando{git switch <rama>}.
+
+\subsection{Restablecer el repositorio}
+\begin{lstlisting}
+git reset --hard <ID>
+\end{lstlisting}
+\precaucion{Este comando mueve la rama actual al commit indicado y descarta
+cambios locales en archivos rastreados. El contenido descartado puede ser difícil
+de recuperar. Confirma el ID y guarda cualquier trabajo que quieras conservar
+antes de ejecutarlo.}
+
+\subsection{Trabajo temporal y reescritura}
+\begin{lstlisting}
+git stash
+git stash pop
+git rebase <rama>
+\end{lstlisting}
+\comando{git stash} guarda temporalmente cambios locales; \comando{git stash pop}
+los reaplica y elimina esa entrada guardada si se pudo aplicar. \comando{git rebase}
+reorganiza commits sobre otra base y puede cambiar sus identificadores.
+\emph{Squash} significa combinar varios commits en uno; no es un comando
+independiente llamado \comando{git squash}, sino una operación que se suele
+hacer durante un rebase interactivo.
+
+\subsection{Inspección avanzada}
+\begin{lstlisting}
+git reflog
+git blame <archivo>
+git bisect
+\end{lstlisting}
+\comando{git reflog} muestra movimientos recientes de las referencias locales.
+\comando{git blame <archivo>} indica qué commit modificó cada línea.
+\comando{git bisect} ayuda a localizar un commit que introdujo un problema
+mediante una búsqueda entre versiones.
+
+\subsection{Eliminar archivos no rastreados}
+\begin{lstlisting}
+git clean -n
+git clean -f
+\end{lstlisting}
+\comando{git clean -n} previsualiza qué archivos no rastreados se borrarían.
+\comando{git clean -f} los elimina.
+\precaucion{Los archivos no rastreados no están guardados en commits. Revisa
+la salida de \comando{git clean -n} antes de ejecutar la opción \comando{-f}.}
+
+\section{Etiquetas para versiones}
+\begin{lstlisting}
+git tag
+git tag v1.0
+\end{lstlisting}
+\comando{git tag} lista las etiquetas locales. \comando{git tag v1.0} crea una
+etiqueta ligera en el commit actual; las etiquetas no se publican en GitHub
+hasta que las envías.
+
+\section{Los diez comandos de uso frecuente}
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+  \item \comando{git clone}
+  \item \comando{git status}
+  \item \comando{git add}
+  \item \comando{git commit}
+  \item \comando{git push}
+  \item \comando{git pull}
+  \item \comando{git branch}
+  \item \comando{git switch}
+  \item \comando{git merge}
+  \item \comando{git log}
+\end{enumerate}
+
+\section{Configurar una llave SSH para GitHub}
+Una llave SSH permite autenticarte sin introducir tus credenciales en cada
+operación. Agrega a GitHub únicamente la llave \textbf{pública} (archivo
+\comando{.pub}); nunca compartas la llave privada, que no tiene esa extensión.
+
+\subsection{Linux}
+\textbf{1. Comprueba si ya tienes una llave:}
+\begin{lstlisting}
+ls ~/.ssh
+\end{lstlisting}
+Busca \comando{id\_ed25519} y \comando{id\_ed25519.pub}. Si no existen, crea la llave:
+\begin{lstlisting}
+ssh-keygen -t ed25519 -C "tu_email@example.com"
+\end{lstlisting}
+Acepta la ruta predeterminada cuando se solicite. Puedes definir una frase de
+contraseña para proteger la llave privada.
+
+\textbf{2. Inicia el agente y añade la llave:}
+\begin{lstlisting}
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
+\end{lstlisting}
+
+\textbf{3. Copia la llave pública:}
+\begin{lstlisting}
+cat ~/.ssh/id_ed25519.pub
+\end{lstlisting}
+En GitHub, abre \texttt{Settings → SSH and GPG keys → New SSH key}, pega la
+línea completa y guarda.
+
+\textbf{4. Prueba la conexión:}
+\begin{lstlisting}
+ssh -T git@github.com
+\end{lstlisting}
+GitHub debe indicar que la autenticación tuvo éxito y mostrar tu usuario.
+
+\subsection{Windows (PowerShell)}
+\textbf{1. Abre PowerShell, Windows Terminal o Git Bash y comprueba SSH:}
+\begin{lstlisting}
+ssh -V
+\end{lstlisting}
+
+\textbf{2. Crea una llave si todavía no tienes una:}
+\begin{lstlisting}
+ssh-keygen -t ed25519 -C "tu_email@example.com"
+\end{lstlisting}
+Presiona Enter para aceptar la ruta predeterminada, por ejemplo
+\comando{C:\textbackslash Users\textbackslash TuUsuario\textbackslash .ssh\textbackslash id\_ed25519}.
+Puedes establecer una frase de contraseña.
+
+\textbf{3. Configura e inicia el servicio del agente SSH.} En PowerShell como
+administrador, configura el inicio automático una sola vez:
+\begin{lstlisting}
+Get-Service ssh-agent
+Set-Service -Name ssh-agent -StartupType Automatic
+Start-Service ssh-agent
+\end{lstlisting}
+Después, en PowerShell normal, añade la llave:
+\begin{lstlisting}
+ssh-add $env:USERPROFILE\.ssh\id_ed25519
+\end{lstlisting}
+
+\textbf{4. Muestra y agrega la llave pública a GitHub:}
+\begin{lstlisting}
+type $env:USERPROFILE\.ssh\id_ed25519.pub
+\end{lstlisting}
+Copia la línea completa y agrégala en
+\texttt{Settings → SSH and GPG keys → New SSH key}.
+
+\textbf{5. Prueba la conexión:}
+\begin{lstlisting}
+ssh -T git@github.com
+\end{lstlisting}
+La respuesta debe confirmar que la autenticación tuvo éxito y mostrar tu usuario.
+
+\end{document}
