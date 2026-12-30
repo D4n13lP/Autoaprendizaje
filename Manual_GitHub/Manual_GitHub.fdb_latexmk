@@ -1,7 +1,7 @@
 # Fdb version 4
-["pdflatex"] 1798670781.70413 "/home/daniel/Documentos/GitHub/Autoaprendizaje/Manual_GitHub/Manual_GitHub.tex" "Manual_GitHub.pdf" "Manual_GitHub" 1798670783.30247 0
+["pdflatex"] 1798672949.49163 "/home/daniel/Documentos/GitHub/Autoaprendizaje/Manual_GitHub/Manual_GitHub.tex" "Manual_GitHub.pdf" "Manual_GitHub" 1798672951.08458 0
   "/etc/texmf/web2c/texmf.cnf" 1782787334.19216 475 c0e671620eb5563b2130f56340a5fde8 ""
-  "/home/daniel/Documentos/GitHub/Autoaprendizaje/Manual_GitHub/Manual_GitHub.tex" 1798670781.40049 31449 0e23df5572d82451aa343e18a3e77e5c ""
+  "/home/daniel/Documentos/GitHub/Autoaprendizaje/Manual_GitHub/Manual_GitHub.tex" 1798672949.18888 37384 5d4b25b7c0bf1b7b6f508272c967493d ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/inconsolata/i4-t1-0.enc" 1558214095 7631 5169ff1acd97ff1c4ab83563c99f96f4 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -185,10 +185,10 @@
   "/usr/share/texmf/web2c/texmf.cnf" 1707919699 40399 f2c302f7d2af602abb742093540a5834 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1782787365.63335 5472669 54eaf61a88b6b7896ebd0dac973cb29c ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1782787495 8213637 b79bfeee24f152aa32cf5648e226e4c8 ""
-  "Manual_GitHub.aux" 1798670783.12614 4315 34aa2caae07fa7eee6e0aa3cc14637c1 "pdflatex"
-  "Manual_GitHub.out" 1798670783.12814 5943 8b411d4a52159e08bb649d693f45060c "pdflatex"
-  "Manual_GitHub.tex" 1798670781.40049 31449 0e23df5572d82451aa343e18a3e77e5c ""
-  "Manual_GitHub.toc" 1798670783.12814 2828 a8e044158f5e88c89890026fe73793c8 "pdflatex"
+  "Manual_GitHub.aux" 1798672950.91521 4564 b1791139b6f4135824500d4cbf70025a "pdflatex"
+  "Manual_GitHub.out" 1798672950.91721 6540 40e84dbd253fb399f2e820cd5cb67219 "pdflatex"
+  "Manual_GitHub.tex" 1798672949.18888 37384 5d4b25b7c0bf1b7b6f508272c967493d ""
+  "Manual_GitHub.toc" 1798672950.91907 3033 141714c840a65bb2bbe2be98f1e8577a "pdflatex"
   (generated)
   "Manual_GitHub.aux"
   "Manual_GitHub.log"

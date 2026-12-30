@@ -63,6 +63,7 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
 \setlength{\multicolsep}{3pt}
+\clubpenalty=10000 \widowpenalty=10000 % sin líneas sueltas entre páginas
 
 \newcommand{\comando}[1]{\texttt{\color{ink}#1}}
 % --- CAJAS DE OPCIONES (ESTILO DE tarea_13.tex) ---
@@ -108,16 +109,30 @@
   \par\csname if@nobreak\endcsname\vskip-7pt\fi
   \begin{tcolorbox}[colback=codebg,colframe=codebg,arc=0pt,boxrule=0pt,
     boxsep=0pt,left=6pt,right=6pt,top=5pt,bottom=5pt,
-    before skip=2pt,after skip=5pt,
+    before={\par\nobreak\vskip\dimexpr2pt-\parskip\relax\noindent},% unido al texto que lo presenta
+    after skip=5pt,
     before upper={\small\setlength{\parskip}{0pt}\global\primerafilatrue}]%
 }{\end{tcolorbox}}
-% \begin{opcionestabla}{color}{título}: subsección normal y tabla en caja;
-% el encabezado de columnas se repite en cada página.
-\newenvironment{opcionestabla}[2]{%
-  \Needspace{8\baselineskip}\subsection{#2}%
+% \begin{opcionestabla}{color}: tabla de tres columnas en caja; el encabezado
+% se repite en cada página. \filaopcion{opción}{comandos}{explicación}
+\newcommand{\trescolumnas}[3]{%
+  \noindent\begin{tabular}[t]{@{}>{\raggedright\arraybackslash}p{0.345\linewidth}%
+    @{\hspace{0.02\linewidth}}>{\raggedright\arraybackslash}p{0.165\linewidth}%
+    @{\hspace{0.02\linewidth}}>{\raggedright\arraybackslash}p{0.45\linewidth}@{}}%
+  #1 & #2 & #3
+  \end{tabular}\par
+}
+\newcommand{\filaopcion}[3]{%
+  \separador\trescolumnas{\leavevmode\estilofila #1}{#2}{#3}%
+}
+% \grupo{título}: separa las opciones según los comandos que las admiten.
+\newcommand{\grupo}[1]{%
+  \separador{\noindent\strut\bfseries\color{\acento}#1\strut\par}\nobreak
+}
+\newenvironment{opcionestabla}[1]{%
   \def\acento{#1}%
-  \begin{caja}{#1}{title={\columnas{Opción}{Explicación}},
-    title after break={\columnas{Opción}{Explicación}}}%
+  \begin{caja}{#1}{title={\trescolumnas{Opción}{Se usa con}{Explicación}},
+    title after break={\trescolumnas{Opción}{Se usa con}{Explicación}}}%
 }{\end{caja}}
 \newcommand{\nota}[1]{\par\smallskip\textit{\color{muted}#1}\par\smallskip}
 \newcommand{\precaucion}[1]{%
@@ -226,139 +241,124 @@ con ejecutar \comando{git push} para publicar los siguientes commits; también
 se puede usar \comando{git pull} para traer e integrar cambios de esa rama.
 Si el nombre de tu rama es distinto, reemplaza \comando{main} por ese nombre.
 
+\subsection{Sintaxis para usar las opciones}
+Casi todos los comandos de Git siguen la misma estructura, así que una opción se
+escribe igual con cualquier comando que la admita:
+\begin{comandos}[0.44]
+\fila{git <comando> [opciones] [argumentos]}{\comando{<comando>} es la acción (\comando{fetch}, \comando{commit}...), las opciones cambian su comportamiento y los argumentos indican sobre qué actúa: remoto, rama, archivo o commit.}
+\end{comandos}
+\begin{comandos}[0.44]
+\fila{git fetch -p\newline git fetch --prune}{Forma corta (un guion y una letra) y forma larga (dos guiones y una palabra). Hacen lo mismo, pero no todas las opciones tienen forma corta.}
+\fila{git fetch -p -t\newline git fetch -pt}{Puedes usar varias opciones a la vez. Las cortas que no llevan valor se pueden juntar.}
+\fila{git fetch --depth 1\newline git fetch --depth=1}{\comando{--depth <n>} necesita un valor. Sustituye \comando{<n>} por el dato, sin escribir los signos \comando{< >}.}
+\fila{git pull --rebase\newline git pull --rebase=merges}{En \comando{--rebase[=<modo>]}, los corchetes indican que el valor es opcional. Si lo pones, va unido con \comando{=}.}
+\fila{git pull --no-rebase}{\comando{--no-} desactiva una opción. \comando{--[no-]opción} indica que existen las dos formas.}
+\fila{git restore -- <archivo>}{\comando{--} separa las opciones de los nombres de archivo.}
+\fila{git <comando> -h}{Muestra las opciones que admite ese comando. \comando{git help <comando>} abre el manual completo.}
+\end{comandos}
+\precaucion{Una misma letra puede cambiar de significado según el comando. Por ejemplo,
+\comando{-n} no descarga etiquetas en \comando{fetch}, oculta el resumen en
+\comando{pull}, simula la operación en \comando{push} y omite los hooks en
+\comando{commit}. Ante la duda, usa la forma larga.}
+
+\subsection{Opciones de \texttt{git fetch}, \texttt{git pull} y \texttt{git push}}
 {\small Las opciones disponibles pueden variar entre versiones de Git. Las siguientes
 son las opciones de línea de comandos de Git 2.43.0; consulta
 \comando{git fetch -h}, \comando{git pull -h} o \comando{git push -h} para
 ver lo que admite tu instalación. En opciones booleanas, las formas
 \comando{--no-...} desactivan la opción correspondiente cuando están disponibles.\par}
 
-\begin{opcionestabla}{tableprimary}{Opciones de \texttt{git fetch}}
-\fila{-v, --verbose}{Muestra más detalles del proceso.}
-\fila{-q, --quiet}{Reduce los mensajes mostrados.}
-\fila{--all}{Consulta todos los remotos configurados; no se combina con un remoto específico.}
-\fila{-a, --append}{Añade resultados a \comando{.git/FETCH\_HEAD} en vez de reemplazar su contenido.}
-\fila{--atomic}{Actualiza las referencias locales como una transacción: se actualizan todas o ninguna.}
-\fila{--upload-pack <ruta>}{Indica la ruta del programa de Git que se ejecuta en el servidor remoto.}
-\fila{-f, --force}{Permite actualizar referencias locales aunque el cambio no sea fast-forward. Úsala con cuidado.}
-\fila{-m, --multiple}{Consulta varios remotos o grupos de remotos en una operación.}
-\fila{-t, --tags}{Descarga todas las etiquetas y los objetos asociados.}
-\fila{-n, --no-tags}{No descarga automáticamente etiquetas que apuntan a los objetos obtenidos.}
-\fila{-j <n>, --jobs <n>}{Ejecuta en paralelo hasta \comando{n} operaciones de fetch de submódulos.}
-\fila{--prefetch}{Guarda las referencias obtenidas bajo \comando{refs/prefetch/} en lugar de las referencias normales.}
-\fila{-p, --prune}{Elimina referencias de seguimiento remoto que ya no existen en el remoto, según los refspecs configurados.}
-\fila{-P, --prune-tags}{Además, elimina etiquetas locales ausentes del remoto y puede reemplazar etiquetas distintas. Revisa antes el resultado.}
-\fila{--recurse-submodules[=<modo>]}{Controla si también se descargan submódulos; por ejemplo, \comando{on-demand} los consulta cuando haga falta.}
-\fila{--dry-run}{Simula la operación sin actualizar referencias ni descargar los cambios.}
-\fila{--porcelain}{Muestra la salida en un formato estable orientado a scripts.}
-\fila{--[no-]write-fetch-head}{Controla si se registra lo descargado en \comando{.git/FETCH\_HEAD}.}
-\fila{-k, --keep}{Conserva el archivo de paquete descargado después de la operación.}
-\fila{--update-head-ok}{Permite actualizar la referencia HEAD. Es una opción de uso interno; no suele necesitarse manualmente.}
-\fila{--progress}{Fuerza la muestra del progreso, incluso si la salida no es una terminal.}
-\fila{--depth <n>}{Limita la descarga a los últimos \comando{n} niveles de historial en un clon superficial.}
-\fila{--shallow-since <fecha>}{Profundiza un clon superficial con commits posteriores a la fecha indicada.}
-\fila{--shallow-exclude <revisión>}{Profundiza el historial, excluyendo commits alcanzables desde la revisión indicada.}
-\fila{--deepen <n>}{Profundiza un clon superficial en \comando{n} commits adicionales desde su límite actual.}
-\fila{--unshallow}{Descarga el historial restante y convierte un clon superficial en uno completo.}
-\fila{--refetch}{Vuelve a descargar referencias sin negociar qué objetos ya comparten ambos repositorios.}
-\fila{--[no-]update-shallow}{Controla si se permite actualizar los límites del historial superficial local.}
-\fila{--refmap <refmap>}{Usa este mapa de referencias en vez del refspec configurado para decidir dónde guardar referencias.}
-\fila{-o, --server-option <valor>}{Envía una opción específica al servidor remoto; requiere que este la admita.}
-\fila{-4, --ipv4}{Usa únicamente direcciones IPv4.}
-\fila{-6, --ipv6}{Usa únicamente direcciones IPv6.}
-\fila{--negotiation-tip <revisión>}{Limita los commits locales anunciados durante la negociación a los alcanzables desde esa revisión.}
-\fila{--negotiate-only}{Solo negocia y muestra commits comunes; no descarga un paquete de objetos.}
-\fila{--filter <filtro>}{Solicita un subconjunto de objetos, por ejemplo, para un clon parcial.}
-\fila{--[no-]auto-maintenance}{Controla la ejecución de mantenimiento automático después del fetch.}
-\fila{--[no-]auto-gc}{Alias de mantenimiento automático; controla la recolección automática de basura.}
-\fila{--[no-]show-forced-updates}{Controla la comprobación de actualizaciones forzadas en las ramas descargadas.}
-\fila{--[no-]write-commit-graph}{Controla la escritura del commit-graph después de descargar.}
-\fila{--stdin}{Lee refspecs desde la entrada estándar, uno por línea.}
+Cada opción aparece una sola vez. La columna \emph{Se usa con} indica qué comandos
+la admiten, incluidos otros de uso común en los que la forma larga hace lo mismo;
+la forma corta puede ser distinta en ellos. Si el efecto
+cambia entre \comando{fetch}, \comando{pull} y \comando{push}, se explica por separado.
+\begin{opcionestabla}{tableprimary}
+\grupo{Para \texttt{fetch}, \texttt{pull} y \texttt{push}}
+\filaopcion{-v, --verbose}{fetch, pull, push, add, clone, merge, rebase}{Muestra más detalles del proceso.}
+\filaopcion{-q, --quiet}{fetch, pull, push, clone, commit, merge, rebase, switch, branch}{Reduce los mensajes mostrados.}
+\filaopcion{--all}{fetch, pull, push}{\textbf{fetch:} Consulta todos los remotos configurados; no se combina con un remoto específico. \textbf{pull:} Descarga de todos los remotos configurados antes de integrar. \textbf{push:} Publica todas las ramas locales. También se escribe \comando{--branches}.}
+\filaopcion{-f, --force}{fetch, pull, push}{\textbf{fetch:} Permite actualizar referencias locales aunque el cambio no sea fast-forward. Úsala con cuidado. \textbf{pull:} Permite actualizar forzadamente la rama local durante la descarga; puede descartar referencias locales. \textbf{push:} Sobrescribe la referencia remota aunque no sea fast-forward; puede borrar commits de otras personas.}
+\filaopcion{-t, --tags}{fetch, pull, push}{\textbf{fetch y pull:} Descarga todas las etiquetas y los objetos asociados. \textbf{push (sin \comando{-t}):} Publica todas las etiquetas locales; no se combina con \comando{--all}, \comando{--branches} ni \comando{--mirror}.}
+\filaopcion{-p, --prune}{fetch, pull, push}{\textbf{fetch y pull:} Elimina referencias de seguimiento remoto que ya no existen en el remoto, según los refspecs configurados. \textbf{push (sin \comando{-p}):} Elimina del remoto referencias que ya no existen localmente dentro del conjunto que se publicaría.}
+\filaopcion{--recurse-submodules[=<modo>]}{fetch, pull, push, clone}{\textbf{fetch y pull:} Controla la descarga de submódulos; modos comunes: \comando{yes}, \comando{on-demand} y \comando{no}. Por ejemplo, \comando{on-demand} los consulta cuando haga falta. \textbf{push:} Controla la publicación de submódulos; modos: \comando{check}, \comando{on-demand} o \comando{no}.}
+\filaopcion{--dry-run}{fetch, pull, push, add, clean, commit}{\textbf{fetch:} Simula la operación sin actualizar referencias ni descargar los cambios. \textbf{pull:} Simula la descarga sin actualizar referencias ni integrar cambios. \textbf{push (también \comando{-n}):} Simula el push sin cambiar referencias del remoto.}
+\filaopcion{--progress}{fetch, pull, push, clone, merge, switch}{Fuerza la muestra del progreso, incluso si la salida no es una terminal.}
+\filaopcion{-4, --ipv4}{fetch, pull, push, clone}{Usa únicamente direcciones IPv4.}
+\filaopcion{-6, --ipv6}{fetch, pull, push, clone}{Usa únicamente direcciones IPv6.}
+\grupo{Para \texttt{fetch} y \texttt{pull}}
+\filaopcion{-a, --append}{fetch, pull}{Añade resultados a \comando{.git/FETCH\_HEAD} en vez de reemplazar su contenido.}
+\filaopcion{--upload-pack <ruta>}{fetch, pull, clone}{Indica la ruta del programa de Git que se ejecuta en el servidor remoto.}
+\filaopcion{-j <n>, --jobs <n>}{fetch, pull, clone}{Ejecuta en paralelo hasta \comando{n} operaciones de fetch de submódulos.}
+\filaopcion{-k, --keep}{fetch, pull}{Conserva el archivo de paquete descargado después de la operación.}
+\filaopcion{--depth <n>}{fetch, pull, clone}{Limita la descarga a los últimos \comando{n} niveles de historial en un clon superficial.}
+\filaopcion{--shallow-since <fecha>}{fetch, pull, clone}{Profundiza un clon superficial con commits posteriores a la fecha indicada.}
+\filaopcion{--shallow-exclude <revisión>}{fetch, pull, clone}{Profundiza el historial, excluyendo commits alcanzables desde la revisión indicada.}
+\filaopcion{--deepen <n>}{fetch, pull}{Profundiza un clon superficial en \comando{n} commits adicionales desde su límite actual.}
+\filaopcion{--unshallow}{fetch, pull}{Descarga el historial restante y convierte un clon superficial en uno completo.}
+\filaopcion{--[no-]update-shallow}{fetch, pull}{Controla si se permite actualizar los límites del historial superficial local.}
+\filaopcion{--refmap <refmap>}{fetch, pull}{Usa este mapa de referencias en vez del refspec configurado para decidir dónde guardar referencias.}
+\filaopcion{-o, --server-option <valor>}{fetch, pull, clone}{Envía una opción específica al servidor remoto; requiere que este la admita.}
+\filaopcion{--negotiation-tip <revisión>}{fetch, pull}{Limita los commits locales anunciados durante la negociación a los alcanzables desde esa revisión.}
+\filaopcion{--[no-]show-forced-updates}{fetch, pull}{Controla la comprobación de actualizaciones forzadas en las ramas descargadas.}
+\grupo{Para \texttt{fetch} y \texttt{push}}
+\filaopcion{--atomic}{fetch, push}{\textbf{fetch:} Actualiza las referencias locales como una transacción: se actualizan todas o ninguna. \textbf{push:} Solicita que las referencias remotas se actualicen como una transacción: todas o ninguna.}
+\filaopcion{--porcelain}{fetch, push, status}{Muestra la salida en un formato estable orientado a scripts.}
+\grupo{Para \texttt{pull} y \texttt{push}}
+\filaopcion{--verify, --no-verify}{pull, push, commit, merge, rebase}{\textbf{pull:} Controla la ejecución de hooks de pre-merge y commit-msg. \textbf{push:} \comando{--verify} ejecuta el hook local \comando{pre-push} (comportamiento predeterminado); \comando{--no-verify} lo omite. No lo uses para eludir controles del proyecto.}
+\filaopcion{-u, --set-upstream}{pull, push}{\textbf{pull (sin \comando{-u}):} Al descargar una rama que no tiene upstream, configura el remoto y la rama de seguimiento. \textbf{push:} Configura la rama remota publicada como upstream de la rama local actual.}
+\grupo{Solo para \texttt{fetch}, entre estos tres}
+\filaopcion{-m, --multiple}{fetch}{Consulta varios remotos o grupos de remotos en una operación.}
+\filaopcion{-n, --no-tags}{fetch, clone}{No descarga automáticamente etiquetas que apuntan a los objetos obtenidos.}
+\filaopcion{--prefetch}{fetch}{Guarda las referencias obtenidas bajo \comando{refs/prefetch/} en lugar de las referencias normales.}
+\filaopcion{-P, --prune-tags}{fetch}{Además, elimina etiquetas locales ausentes del remoto y puede reemplazar etiquetas distintas. Revisa antes el resultado.}
+\filaopcion{--[no-]write-fetch-head}{fetch}{Controla si se registra lo descargado en \comando{.git/FETCH\_HEAD}.}
+\filaopcion{--update-head-ok}{fetch}{Permite actualizar la referencia HEAD. Es una opción de uso interno; no suele necesitarse manualmente.}
+\filaopcion{--refetch}{fetch}{Vuelve a descargar referencias sin negociar qué objetos ya comparten ambos repositorios.}
+\filaopcion{--negotiate-only}{fetch}{Solo negocia y muestra commits comunes; no descarga un paquete de objetos.}
+\filaopcion{--filter <filtro>}{fetch, clone}{Solicita un subconjunto de objetos, por ejemplo, para un clon parcial.}
+\filaopcion{--[no-]auto-maintenance}{fetch}{Controla la ejecución de mantenimiento automático después del fetch.}
+\filaopcion{--[no-]auto-gc}{fetch}{Alias de mantenimiento automático; controla la recolección automática de basura.}
+\filaopcion{--[no-]write-commit-graph}{fetch}{Controla la escritura del commit-graph después de descargar.}
+\filaopcion{--stdin}{fetch}{Lee refspecs desde la entrada estándar, uno por línea.}
+\grupo{Solo para \texttt{pull}, entre estos tres}
+\filaopcion{-r, --rebase[=<modo>]}{pull}{Integra los commits locales sobre lo descargado mediante rebase. Modos: \comando{true}, \comando{false}, \comando{merges} o \comando{interactive}.}
+\filaopcion{-n, --no-stat}{pull, merge, rebase}{No muestra el resumen de cambios al final de un merge.}
+\filaopcion{--stat}{pull, merge, rebase}{Muestra un resumen de archivos cambiados al finalizar el merge.}
+\filaopcion{--log[=<n>]}{pull, merge}{Añade hasta \comando{n} entradas recientes al mensaje del commit de merge.}
+\filaopcion{--signoff}{pull, commit, merge, rebase}{Añade una línea \comando{Signed-off-by} al commit de merge.}
+\filaopcion{--squash}{pull, merge}{Prepara los cambios integrados sin crear un commit de merge ni registrar la relación de merge.}
+\filaopcion{--commit}{pull, merge}{Crea un commit si el merge termina correctamente (comportamiento predeterminado).}
+\filaopcion{--no-commit}{pull, merge}{Detiene el proceso antes de crear el commit, para que puedas inspeccionar o ajustar el resultado.}
+\filaopcion{--edit, --no-edit}{pull, commit, merge}{Permite o evita editar el mensaje del commit de merge.}
+\filaopcion{--cleanup <modo>}{pull, commit, merge, tag}{Define cómo se limpian espacios y comentarios del mensaje del commit.}
+\filaopcion{--ff}{pull, merge}{Permite avanzar la rama directamente cuando sea posible; si no, crea un merge.}
+\filaopcion{--no-ff}{pull, merge}{Crea un commit de merge incluso si se podría avanzar directamente.}
+\filaopcion{--ff-only}{pull, merge}{Solo permite avanzar directamente; falla si hace falta un merge.}
+\filaopcion{--verify-signatures}{pull, merge}{Exige una firma GPG válida en el commit que se va a integrar mediante merge.}
+\filaopcion{--autostash}{pull, merge, rebase}{Guarda temporalmente cambios locales antes de integrar y luego intenta reaplicarlos.}
+\filaopcion{-s, --strategy <estrategia>}{pull, merge, rebase}{Selecciona la estrategia de merge, por ejemplo \comando{ort}.}
+\filaopcion{-X, --strategy-option <opción>}{pull, merge, rebase}{Pasa una opción a la estrategia de merge seleccionada.}
+\filaopcion{-S, --gpg-sign[=<clave>]}{pull, commit, merge, rebase}{Firma con GPG el commit de merge, opcionalmente usando una clave concreta.}
+\filaopcion{--allow-unrelated-histories}{pull, merge}{Permite integrar historiales sin un ancestro común. Úsala solo si esa integración es intencional.}
+\grupo{Solo para \texttt{push}, entre estos tres}
+\filaopcion{--repo <remoto>}{push}{Indica el remoto al que se publicarán los cambios.}
+\filaopcion{--mirror}{push}{Sincroniza todas las referencias locales con el remoto, incluidas eliminaciones y sobrescrituras.}
+\filaopcion{-d, --delete}{push, branch, tag}{Elimina del remoto la referencia especificada.}
+\filaopcion{--force-with-lease[=<rama>:<ID>]}{push}{Fuerza la actualización solo si el remoto conserva el valor esperado. Es más segura que \comando{--force}, pero verifica antes el historial.}
+\filaopcion{--force-if-includes}{push}{Con \comando{--force-with-lease}, comprueba que los cambios remotos que se sobrescribirían ya estén integrados localmente.}
+\filaopcion{--thin}{push}{Usa un paquete más pequeño que omite objetos que el servidor ya tiene.}
+\filaopcion{--receive-pack <ruta>}{push}{Indica la ruta del programa que recibe los objetos en el servidor remoto.}
+\filaopcion{--exec <ruta>}{push}{Alias para indicar el programa receptor en el remoto.}
+\filaopcion{--follow-tags}{push}{Publica también etiquetas anotadas que falten en el remoto y sean alcanzables desde las ramas enviadas.}
+\filaopcion{--signed[=<modo>]}{push}{Firma la solicitud de push con GPG. Modos: \comando{yes}, \comando{no} o \comando{if-asked}.}
+\filaopcion{-o, --push-option <valor>}{push}{Envía una opción específica al servidor; depende del soporte y configuración del remoto.}
 \end{opcionestabla}
 \nota{Un refspec selecciona referencias y su destino, por ejemplo
 \comando{git fetch origin main}. Para actualizar todas las referencias configuradas
 de un remoto, normalmente basta con \comando{git fetch origin}.}
-
-\begin{opcionestabla}{tablesecondary}{Opciones de \texttt{git pull}}
-\fila{-v, --verbose}{Muestra más detalles.}
-\fila{-q, --quiet}{Reduce los mensajes mostrados.}
-\fila{--progress}{Fuerza la muestra del progreso de la descarga.}
-\fila{--recurse-submodules[=<modo>]}{Controla la descarga de submódulos; modos comunes: \comando{yes}, \comando{on-demand} y \comando{no}.}
-\fila{-r, --rebase[=<modo>]}{Integra los commits locales sobre lo descargado mediante rebase. Modos: \comando{true}, \comando{false}, \comando{merges} o \comando{interactive}.}
-\fila{-n, --no-stat}{No muestra el resumen de cambios al final de un merge.}
-\fila{--stat}{Muestra un resumen de archivos cambiados al finalizar el merge.}
-\fila{--log[=<n>]}{Añade hasta \comando{n} entradas recientes al mensaje del commit de merge.}
-\fila{--signoff}{Añade una línea \comando{Signed-off-by} al commit de merge.}
-\fila{--squash}{Prepara los cambios integrados sin crear un commit de merge ni registrar la relación de merge.}
-\fila{--commit}{Crea un commit si el merge termina correctamente (comportamiento predeterminado).}
-\fila{--no-commit}{Detiene el proceso antes de crear el commit, para que puedas inspeccionar o ajustar el resultado.}
-\fila{--edit, --no-edit}{Permite o evita editar el mensaje del commit de merge.}
-\fila{--cleanup <modo>}{Define cómo se limpian espacios y comentarios del mensaje del commit.}
-\fila{--ff}{Permite avanzar la rama directamente cuando sea posible; si no, crea un merge.}
-\fila{--no-ff}{Crea un commit de merge incluso si se podría avanzar directamente.}
-\fila{--ff-only}{Solo permite avanzar directamente; falla si hace falta un merge.}
-\fila{--verify, --no-verify}{Controla la ejecución de hooks de pre-merge y commit-msg.}
-\fila{--verify-signatures}{Exige una firma GPG válida en el commit que se va a integrar mediante merge.}
-\fila{--autostash}{Guarda temporalmente cambios locales antes de integrar y luego intenta reaplicarlos.}
-\fila{-s, --strategy <estrategia>}{Selecciona la estrategia de merge, por ejemplo \comando{ort}.}
-\fila{-X, --strategy-option <opción>}{Pasa una opción a la estrategia de merge seleccionada.}
-\fila{-S, --gpg-sign[=<clave>]}{Firma con GPG el commit de merge, opcionalmente usando una clave concreta.}
-\fila{--allow-unrelated-histories}{Permite integrar historiales sin un ancestro común. Úsala solo si esa integración es intencional.}
-\fila{--all}{Descarga de todos los remotos configurados antes de integrar.}
-\fila{-a, --append}{Añade resultados a \comando{FETCH\_HEAD} en vez de reemplazarlo.}
-\fila{--upload-pack <ruta>}{Indica la ruta del programa de Git del servidor remoto.}
-\fila{-f, --force}{Permite actualizar forzadamente la rama local durante la descarga; puede descartar referencias locales.}
-\fila{-t, --tags}{Descarga etiquetas y objetos asociados.}
-\fila{-p, --prune}{Elimina referencias de seguimiento remoto que ya no existen en el remoto.}
-\fila{-j <n>, --jobs <n>}{Número de operaciones de fetch de submódulos en paralelo.}
-\fila{--dry-run}{Simula la descarga sin actualizar referencias ni integrar cambios.}
-\fila{-k, --keep}{Conserva el paquete descargado.}
-\fila{--depth <n>}{Limita la historia descargada a \comando{n} niveles en un clon superficial.}
-\fila{--shallow-since <fecha>}{Profundiza el clon superficial con commits posteriores a una fecha.}
-\fila{--shallow-exclude <revisión>}{Profundiza el clon superficial excluyendo una revisión.}
-\fila{--deepen <n>}{Profundiza el clon superficial en \comando{n} commits adicionales.}
-\fila{--unshallow}{Convierte un clon superficial en uno con todo el historial disponible.}
-\fila{--[no-]update-shallow}{Controla si se actualizan los límites del historial superficial.}
-\fila{--refmap <refmap>}{Define el mapa de referencias que se utiliza para la descarga.}
-\fila{-o, --server-option <valor>}{Envía una opción específica al servidor remoto, si este la admite.}
-\fila{-4, --ipv4}{Usa únicamente direcciones IPv4.}
-\fila{-6, --ipv6}{Usa únicamente direcciones IPv6.}
-\fila{--negotiation-tip <revisión>}{Limita las referencias locales usadas para negociar commits comunes.}
-\fila{--[no-]show-forced-updates}{Controla la comprobación de actualizaciones forzadas en referencias descargadas.}
-\fila{--set-upstream}{Al descargar una rama que no tiene upstream, configura el remoto y la rama de seguimiento.}
-\end{opcionestabla}
 \nota{Para elegir de forma explícita cómo integra \comando{git pull}, configura
 \comando{git config --global pull.rebase false} para merge o
 \comando{git config --global pull.rebase true} para rebase.}
-
-\begin{opcionestabla}{tableprimary}{Opciones de \texttt{git push}}
-\fila{-v, --verbose}{Muestra más detalles de la operación.}
-\fila{-q, --quiet}{Reduce los mensajes mostrados.}
-\fila{--repo <remoto>}{Indica el remoto al que se publicarán los cambios.}
-\fila{--all, --branches}{Publica todas las ramas locales.}
-\fila{--mirror}{Sincroniza todas las referencias locales con el remoto, incluidas eliminaciones y sobrescrituras.}
-\fila{-d, --delete}{Elimina del remoto la referencia especificada.}
-\fila{--tags}{Publica todas las etiquetas locales; no se combina con \comando{--all}, \comando{--branches} ni \comando{--mirror}.}
-\fila{-n, --dry-run}{Simula el push sin cambiar referencias del remoto.}
-\fila{--porcelain}{Muestra el resultado en formato estable orientado a scripts.}
-\fila{-f, --force}{Sobrescribe la referencia remota aunque no sea fast-forward; puede borrar commits de otras personas.}
-\fila{--force-with-lease[=<rama>:<ID>]}{Fuerza la actualización solo si el remoto conserva el valor esperado. Es más segura que \comando{--force}, pero verifica antes el historial.}
-\fila{--force-if-includes}{Con \comando{--force-with-lease}, comprueba que los cambios remotos que se sobrescribirían ya estén integrados localmente.}
-\fila{--recurse-submodules=<modo>}{Controla la publicación de submódulos; modos: \comando{check}, \comando{on-demand} o \comando{no}.}
-\fila{--thin}{Usa un paquete más pequeño que omite objetos que el servidor ya tiene.}
-\fila{--receive-pack <ruta>}{Indica la ruta del programa que recibe los objetos en el servidor remoto.}
-\fila{--exec <ruta>}{Alias para indicar el programa receptor en el remoto.}
-\fila{-u, --set-upstream}{Configura la rama remota publicada como upstream de la rama local actual.}
-\fila{--progress}{Fuerza la muestra del progreso.}
-\fila{--prune}{Elimina del remoto referencias que ya no existen localmente dentro del conjunto que se publicaría.}
-\fila{--no-verify}{Omite el hook local \comando{pre-push}; no lo uses para eludir controles del proyecto.}
-\fila{--verify}{Ejecuta el hook local \comando{pre-push} (comportamiento predeterminado).}
-\fila{--follow-tags}{Publica también etiquetas anotadas que falten en el remoto y sean alcanzables desde las ramas enviadas.}
-\fila{--signed[=<modo>]}{Firma la solicitud de push con GPG. Modos: \comando{yes}, \comando{no} o \comando{if-asked}.}
-\fila{--atomic}{Solicita que las referencias remotas se actualicen como una transacción: todas o ninguna.}
-\fila{-o, --push-option <valor>}{Envía una opción específica al servidor; depende del soporte y configuración del remoto.}
-\fila{-4, --ipv4}{Usa únicamente direcciones IPv4.}
-\fila{-6, --ipv6}{Usa únicamente direcciones IPv6.}
-\end{opcionestabla}
 \precaucion{Antes de usar \comando{git push --force}, \comando{--mirror},
 \comando{--delete} o \comando{--prune}, verifica el remoto y las referencias
 afectadas. Para actualizar una rama reescrita sin sobrescribir trabajo remoto
@@ -367,6 +367,48 @@ desconocido, prefiere \comando{--force-with-lease}.}
 su upstream; \comando{git push origin local:remota} publica una rama local con
 el nombre indicado en el remoto; \comando{git push origin --delete mi-rama}
 elimina una rama remota.}
+
+\subsection{Ejemplos con \texttt{git fetch}, \texttt{git pull} y \texttt{git push}}
+\begin{comandos}[0.46]
+\fila{git fetch --all --prune}{Consulta todos los remotos y elimina las referencias de ramas que ya no existen en ellos.}
+\fila{git fetch --dry-run -v origin}{Muestra con detalle qué se descargaría de \comando{origin}, sin actualizar referencias.}
+\fila{git fetch --tags origin}{Descarga también todas las etiquetas de \comando{origin}.}
+\fila{git pull --rebase --autostash}{Guarda tus cambios sin confirmar, coloca tus commits sobre los del remoto y reaplica los cambios.}
+\fila{git pull --ff-only}{Actualiza la rama solo si puede avanzar directamente; evita crear un merge por accidente.}
+\fila{git pull --no-rebase origin main}{Trae \comando{main} de \comando{origin} y la integra en la rama actual mediante merge.}
+\fila{git push --dry-run origin main}{Comprueba qué se publicaría, sin cambiar el remoto.}
+\fila{git push --force-with-lease origin mi-rama}{Publica una rama reescrita, por ejemplo después de un rebase, solo si el remoto conserva el valor esperado.}
+\fila{git push --follow-tags}{Publica los commits junto con sus etiquetas anotadas.}
+\end{comandos}
+
+\subsection{Otros comandos útiles en el trabajo diario}
+Para revisar, preparar y confirmar cambios:
+\begin{comandos}[0.46]
+\fila{git status -sb}{Muestra el estado en formato breve, con la rama y su upstream.}
+\fila{git add -p}{Permite elegir, fragmento por fragmento, qué cambios preparar.}
+\fila{git diff --staged}{Muestra los cambios preparados que entrarán en el próximo commit.}
+\fila{git commit -am "Describe el cambio"}{Prepara y confirma los archivos ya rastreados; no incluye archivos nuevos.}
+\fila{git commit --amend --no-edit}{Añade lo preparado al último commit y conserva su mensaje. Evítalo si ya lo publicaste.}
+\fila{git log -p <archivo>}{Muestra el historial de un archivo con los cambios de cada commit.}
+\fila{git log --author="Nombre" --since="1 week ago"}{Filtra el historial por autor y fecha.}
+\end{comandos}
+Para trabajar con ramas y cambios temporales:
+\begin{comandos}[0.46]
+\fila{git branch -vv}{Lista las ramas locales con su upstream y su último commit.}
+\fila{git switch -c <rama>}{Crea una rama y cambia a ella.}
+\fila{git switch -}{Regresa a la rama anterior.}
+\fila{git restore --staged <archivo>}{Quita un archivo de staging sin perder sus cambios.}
+\fila{git stash push -u -m "Mensaje"}{Guarda temporalmente los cambios, incluidos los archivos no rastreados, con una descripción.}
+\end{comandos}
+Para integrar cambios y corregir el historial:
+\begin{comandos}[0.46]
+\fila{git merge --no-ff <rama>}{Fusiona una rama y crea siempre un commit de merge.}
+\fila{git merge --abort}{Cancela una fusión con conflictos y vuelve al estado anterior.}
+\fila{git rebase -i HEAD\textasciitilde 3}{Permite combinar, reordenar o editar los últimos tres commits.}
+\fila{git cherry-pick <ID>}{Aplica en la rama actual los cambios de un commit concreto.}
+\fila{git revert <ID>}{Crea un commit que deshace otro; es la forma segura si ya está publicado.}
+\fila{git clone --depth 1 <URL>}{Clona solo el commit más reciente; útil con repositorios grandes.}
+\end{comandos}
 
 \section{Ramas y colaboración}
 
@@ -492,6 +534,7 @@ la salida de \comando{git clean -n} antes de ejecutar la opción \comando{-f}.}
 \end{enumerate}
 \end{multicols}
 
+\clearpage
 \section{Configurar una llave SSH para GitHub}
 Una llave SSH permite autenticarte sin introducir tus credenciales en cada
 operación. Agrega a GitHub únicamente la llave \textbf{pública} (archivo

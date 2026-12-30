@@ -8,25 +8,26 @@
 \contentsline {subsection}{\numberline {2.2}Revisar el estado y los cambios}{2}{subsection.2.2}%
 \contentsline {subsection}{\numberline {2.3}Preparar y confirmar cambios}{2}{subsection.2.3}%
 \contentsline {subsection}{\numberline {2.4}Sincronizar con GitHub}{2}{subsection.2.4}%
-\contentsline {subsection}{\numberline {2.5}Opciones de \texttt {git fetch}}{3}{subsection.2.5}%
-\contentsline {subsection}{\numberline {2.6}Opciones de \texttt {git pull}}{4}{subsection.2.6}%
-\contentsline {subsection}{\numberline {2.7}Opciones de \texttt {git push}}{6}{subsection.2.7}%
-\contentsline {section}{\numberline {3}Ramas y colaboración}{7}{section.3}%
-\contentsline {subsection}{\numberline {3.1}Consultar, crear y cambiar de rama}{7}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}Fusionar y eliminar ramas}{7}{subsection.3.2}%
-\contentsline {subsection}{\numberline {3.3}Renombrar una rama}{8}{subsection.3.3}%
-\contentsline {subsection}{\numberline {3.4}Publicar el cambio de nombre en GitHub}{8}{subsection.3.4}%
-\contentsline {subsection}{\numberline {3.5}Consultar ramas remotas sin clonar}{8}{subsection.3.5}%
-\contentsline {section}{\numberline {4}Repositorios remotos}{8}{section.4}%
-\contentsline {section}{\numberline {5}Deshacer, inspeccionar y limpiar}{8}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Deshacer cambios no confirmados}{8}{subsection.5.1}%
-\contentsline {subsection}{\numberline {5.2}Revisar versiones anteriores}{9}{subsection.5.2}%
-\contentsline {subsection}{\numberline {5.3}Restablecer el repositorio}{9}{subsection.5.3}%
-\contentsline {subsection}{\numberline {5.4}Trabajo temporal y reescritura}{9}{subsection.5.4}%
-\contentsline {subsection}{\numberline {5.5}Inspección avanzada}{9}{subsection.5.5}%
-\contentsline {subsection}{\numberline {5.6}Eliminar archivos no rastreados}{9}{subsection.5.6}%
-\contentsline {section}{\numberline {6}Etiquetas para versiones}{9}{section.6}%
-\contentsline {section}{\numberline {7}Los diez comandos de uso frecuente}{9}{section.7}%
-\contentsline {section}{\numberline {8}Configurar una llave SSH para GitHub}{10}{section.8}%
-\contentsline {subsection}{\numberline {8.1}Linux}{10}{subsection.8.1}%
-\contentsline {subsection}{\numberline {8.2}Windows (PowerShell)}{10}{subsection.8.2}%
+\contentsline {subsection}{\numberline {2.5}Sintaxis para usar las opciones}{3}{subsection.2.5}%
+\contentsline {subsection}{\numberline {2.6}Opciones de \texttt {git fetch}, \texttt {git pull} y \texttt {git push}}{3}{subsection.2.6}%
+\contentsline {subsection}{\numberline {2.7}Ejemplos con \texttt {git fetch}, \texttt {git pull} y \texttt {git push}}{8}{subsection.2.7}%
+\contentsline {subsection}{\numberline {2.8}Otros comandos útiles en el trabajo diario}{8}{subsection.2.8}%
+\contentsline {section}{\numberline {3}Ramas y colaboración}{9}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Consultar, crear y cambiar de rama}{9}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Fusionar y eliminar ramas}{9}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Renombrar una rama}{9}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Publicar el cambio de nombre en GitHub}{9}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Consultar ramas remotas sin clonar}{10}{subsection.3.5}%
+\contentsline {section}{\numberline {4}Repositorios remotos}{10}{section.4}%
+\contentsline {section}{\numberline {5}Deshacer, inspeccionar y limpiar}{10}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Deshacer cambios no confirmados}{10}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Revisar versiones anteriores}{10}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Restablecer el repositorio}{10}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Trabajo temporal y reescritura}{10}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5}Inspección avanzada}{11}{subsection.5.5}%
+\contentsline {subsection}{\numberline {5.6}Eliminar archivos no rastreados}{11}{subsection.5.6}%
+\contentsline {section}{\numberline {6}Etiquetas para versiones}{11}{section.6}%
+\contentsline {section}{\numberline {7}Los diez comandos de uso frecuente}{11}{section.7}%
+\contentsline {section}{\numberline {8}Configurar una llave SSH para GitHub}{12}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Linux}{12}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Windows (PowerShell)}{12}{subsection.8.2}%
